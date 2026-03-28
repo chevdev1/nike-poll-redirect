@@ -1,0 +1,101 @@
+/**
+ * Nike Umfrage Landing — project styles
+ * Tailwind CDN handles utility classes; this file holds resets, tokens,
+ * animations, and interaction states.
+ */
+
+/* ── Design tokens ───────────────────────────────────────── */
+:root {
+  --color-bg-app: #080808;
+  --color-card-hover-bg: #191919;
+  --color-card-hover-border: #2e2e2e;
+  --color-card-active-bg: #1c1c1c;
+  --color-cta-hover-bg: #e5e5e5;
+  --ease-screen: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bar: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-screen: 0.28s;
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Screen switching ───────────────────────────────────── */
+.screen {
+  display: none;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+  animation: screen-appear var(--duration-screen) var(--ease-screen) both;
+}
+
+@keyframes screen-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Answer cards (used with Tailwind layout utilities) ─── */
+.card {
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.1s ease;
+}
+
+.card:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+}
+
+.card:active {
+  transform: scale(0.975);
+  background-color: var(--color-card-active-bg);
+}
+
+/* ── Progress bar fill ─────────────────────────────────── */
+.bar {
+  transition: width 0.45s var(--ease-bar);
+}
+
+/* ── Primary CTA ─────────────────────────────────────────── */
+.cta-btn {
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.cta-btn:hover {
+  background-color: var(--color-cta-hover-bg);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.cta-btn:active {
+  transform: scale(0.975);
+}
+
+/* ── Back navigation ─────────────────────────────────────── */
+.back-btn {
+  transition: background-color 0.14s ease;
+}
+
+.back-btn:hover {
+  background-color: var(--color-card-active-bg);
+}
